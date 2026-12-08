@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>David</title>
+<meta name="description" content="David Hohenstatt, final year MSc student at ETH Zürich working on robot learning and dexterous manipulation on real robots.">
+<meta name="author" content="David Hohenstatt">
+<link rel="canonical" href="https://davidhohenstatt.github.io/">
+<!-- link previews (email, Slack, LinkedIn, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="David Hohenstatt">
+<meta property="og:title" content="David Hohenstatt · Robotics, ETH Zürich">
+<meta property="og:description" content="David Hohenstatt, final year MSc student at ETH Zürich working on robot learning and dexterous manipulation on real robots.">
+<meta property="og:url" content="https://davidhohenstatt.github.io/">
+<meta property="og:image" content="https://davidhohenstatt.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An ASCII robot hand waving next to the name David Hohenstatt">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F6F3E6">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"David Hohenstatt","url":"https://davidhohenstatt.github.io/","jobTitle":"MSc student, Robotics","affiliation":{"@type":"CollegeOrUniversity","name":"ETH Zürich"},"sameAs":["https://www.linkedin.com/in/davidhohenstatt","https://github.com/davidhohenstatt"]}</script>
+</head>
+<body>
+<div class="gridtop" aria-hidden="true"></div>
+<nav aria-label="Sections"><a href="#projects">projects</a><span>&middot;</span><a href="#cv">cv</a></nav>
+<main class="wrap">
+<section class="hero">
+ <button class="handbox" id="handbox" type="button" title="say hi again">
+  <span class="rot" id="rot"><pre class="hand" id="hand" aria-hidden="true"></pre></span>
+  <span class="sr">A robot hand waves hello, makes a gesture, then points down to the projects. Press to replay.</span>
+ </button>
+ <div>
+  <h1>Hi, I'm David.</h1>
+  <p class="tagline">robot learning &middot; dexterous manipulation &middot; perception</p>
+  <p class="bio">I'm a final year MSc student at ETH Zürich, focusing on robot learning and dextrous manipulation. I build robot systems that work outside simulation, so far: dexterous hands, drones and arms.</p>
+  <div class="btns"><a class="abtn" href="https://www.linkedin.com/in/davidhohenstatt" target="_blank" rel="noopener" aria-label="LinkedIn" data-t="LinkedIn"><pre>+----------+
+| LinkedIn |
++----------+</pre></a><a class="abtn" href="https://github.com/davidhohenstatt" target="_blank" rel="noopener" aria-label="GitHub" data-t="GitHub"><pre>+--------+
+| GitHub |
++--------+</pre></a><a class="abtn" href="mailto:ethz.tractor127@passmail.com" aria-label="email" data-t="email"><pre>+-------+
+| email |
++-------+</pre></a></div>
+ </div>
+</section>
+
+<h2 id="projects">== projects ==========================================================================================</h2>
+<article class="e"><pre class="art" aria-hidden="true">        _  _  _                
+     _ |~||~||~| _             
+    |~||~||~||~||~|            
+    |~||~||~||~||~|    ~ collagen
+ _  |~~~~~~~~~~~~~|      skin  
+| \ |~~~~ (o) ~~~~|            
+ \ \|~~~~~~~~~~~~~|   all DOF  
+  \_|~~~~~~~~~~~~/    kept,    
+     \~~~~~~~~~~/     just     
+      [========]      smaller</pre>
+ <div><div class="meta">Soft Robotics Lab, ETH Zürich · 2026</div><h3>A tiny hand</h3><p class="desc">CAD and concept for a miniature hand.</p>
+  <div class="lk"><a href="https://srl.ethz.ch/orcahand" target="_blank" rel="noopener">[orca hand]</a></div></div></article>
+<article class="e"><pre class="art" aria-hidden="true">         .-o-------.          
+        //          \\        
+       //            \\       
+      //            __||__    
+     //            | ORCA |   
+   _||_            |_|_|_||   
+  | FR3|               [#]    
+  |____|    +-----+-----+-----+
+            |     |  x  |     |
+            +-----+-----+-----+
+                  target</pre>
+ <div><div class="meta">Real-World Robotics, ETH Zürich · 2026</div><h3>Imitation learning</h3><p class="desc">A Franka FR3 arm with the ORCAv2 hand learns from demonstrations to place a cube in the right field.</p>
+  <div class="lk"><a href="https://rwr.ethz.ch" target="_blank" rel="noopener">[rwr.ethz.ch]</a></div></div></article>
+<article class="e"><pre class="art" aria-hidden="true">           _
+        _ | | _
+       | ||o|| |           z
+       |o|| ||o| _         ^
+       | || || || |        |
+       | || || ||o|        |
+   _   |o||o||o||o|        |
+  | \  | || || || |        +------&gt; y
+   \ \ |          |       /
+    \ \|   (o)    |      /
+     \_|          |     v
+       |          |    x
+        \        /
+         [======]</pre>
+ <div><div class="meta">Real-World Robotics, ETH Zürich · 2026</div><h3>Fast in-hand cube reorientation with RL</h3><p class="desc">RL policies that turn a cube about any axis on the ORCAv2 hand.</p>
+  <div class="lk"><a href="https://rwr.ethz.ch" target="_blank" rel="noopener">[rwr.ethz.ch]</a></div></div></article>
+<article class="e"><pre class="art" aria-hidden="true"> +============+                .-o-.
+ ||          ||               //   \\
+ ||  world   ||              o      \\
+ ||  model   ||   -----&gt;     ||      \&gt;
+ ||          ||              ||
+ +============+            __||__
+   predicts video          |SO-101|
+                           &#x27;------&#x27;</pre>
+ <div><div class="meta">CVG, ETH Zürich · 2026</div><h3>TA Robot Learning</h3><p class="desc">Helped teams deploy mimic video on SO-101s, best teams demoed in front of Yann LeCun.</p>
+  <div class="lk"><a href="https://mimic-video.github.io" target="_blank" rel="noopener">[mimic-video]</a> <a href="https://github.com/mees-robot-learning-course/ethz-course-2026" target="_blank" rel="noopener">[course]</a></div></div></article>
+<article class="e"><pre class="art" aria-hidden="true">   *           *          *
+         .---&gt;----&gt;---.
+  *    .&#x27;              &#x27;.     *
+      /     *       *     \
+     |                     |
+  *   \        *          /   *
+       &#x27;.              .&#x27;
+         &#x27;---&lt;----[o&gt;--&#x27;
+   *           *    ^     *
+                    loop closed</pre>
+ <div><div class="meta">RPG, University of Zurich · 2026</div><h3>Monocular visual odometry (VO)</h3><p class="desc">Full VO pipeline in Python, tested on KITTI, Malaga and our own winter cycling data. Added loop closure. Best Project Award for minimal drift.</p>
+  <div class="lk"><a href="https://github.com/julianwinking/visual-odometry-pipeline" target="_blank" rel="noopener">[code]</a> <a href="https://github.com/julianwinking/visual-odometry-pipeline/blob/main/project_report.pdf" target="_blank" rel="noopener">[report]</a></div></div></article>
+<article class="e"><pre class="art" aria-hidden="true"> +-----------------------------+
+ | R1 . . . *        ######    |
+ |        .          ######  * |
+ |   * . . . . R2 . . . . . .  |
+ |   .               ####      |
+ | R3 . . * . . . .  ####  *   |
+ +-----------------------------+
+   R robot   * goal   # obstacle</pre>
+ <div><div class="meta">Planning and Decision Making, ETH Zürich · 2025</div><h3>Multi-agent goal collection</h3><p class="desc">Hierarchical planner for a fleet of robots: MILP or regret-based task assignment, then space-time A* for collision-free paths.</p>
+  <div class="lk"><a href="https://github.com/julianwinking/multi-agent-goal-collection" target="_blank" rel="noopener">[code]</a></div></div></article>
+<article class="e"><pre class="art" aria-hidden="true">     ___               o
+    /   \        .-.
+   |  o  |      (   ) asteroid
+    \___/  o     '-'
+    planet    . . . . . .
+           .'             '.
+  [=]&gt;- -'                  '-&gt;[|==|]
+  satellite        o           dock</pre>
+ <div><div class="meta">Planning and Decision Making, ETH Zürich · 2025</div><h3>Autonomous satellite docking</h3><p class="desc">Trajectory optimisation with successive convexification in CVXPY, avoiding planets and moving asteroids on the way to the dock.</p>
+  <div class="lk"><a href="https://github.com/julianwinking/satellite-docking" target="_blank" rel="noopener">[code]</a></div></div></article>
+<article class="e"><pre class="art" aria-hidden="true" data-anim="tesla">            +-----+
+            | [o] |  polarised
+            +--+--+  camera
+               |
+              / \   &lt;- defect!
+     (__)     (_x)     (__)     (_x)   
+|___o________o________o________o_______|</pre>
+ <div><div class="meta">RWTH Aachen · 2024</div><h3>Polarised imaging for surface defect detection</h3><p class="desc">YOLOv8 on degree-of-polarisation images spots defects on curved plastic parts, outperforms RGB.</p></div></article>
+
+<h2 id="cv">== cv ==========================================================================================</h2>
+<div class="tl"><p class="sr">CV timeline, oldest first: Oct 2020, RWTH Aachen University, BSc Industrial Engineering; May 2022, FEV Consulting; Aug 2022, National University of Singapore, Visiting Student; Jan 2023, Fungtional, AgriTech startup, Co-founder and Project Lead; Mar 2024, RWTH Aachen University, BSc Mechanical Engineering; Apr 2024, Tesla, Manufacturing &amp; Computer Vision; May 2025, ERC System, Founder&#x27;s Associate (eVTOL air rescue); Sep 2025, ETH Zürich, MSc Mechanical Engineering; Sep 2025, ETH Robotics Club, Aeronautics Division; Feb 2026, ETH Zürich CVG, TA Robot Learning; today.</p>
+<pre class="tl-d" aria-hidden="true" data-cv="[[&quot;Oct 2020&quot;, &quot;RWTH Aachen University&quot;, &quot;BSc Industrial Engineering&quot;], [&quot;May 2022&quot;, &quot;FEV Consulting&quot;, &quot;&quot;], [&quot;Aug 2022&quot;, &quot;National University of Singapore&quot;, &quot;Visiting Student&quot;], [&quot;Jan 2023&quot;, &quot;Fungtional&quot;, &quot;AgriTech startup, Co-founder and Project Lead&quot;], [&quot;Mar 2024&quot;, &quot;RWTH Aachen University&quot;, &quot;BSc Mechanical Engineering&quot;], [&quot;Apr 2024&quot;, &quot;Tesla&quot;, &quot;Manufacturing &amp; Computer Vision&quot;], [&quot;May 2025&quot;, &quot;ERC System&quot;, &quot;Founder&#x27;s Associate (eVTOL air rescue)&quot;], [&quot;Sep 2025&quot;, &quot;ETH Zürich&quot;, &quot;MSc Mechanical Engineering&quot;], [&quot;Sep 2025&quot;, &quot;ETH Robotics Club&quot;, &quot;Aeronautics Division&quot;], [&quot;Feb 2026&quot;, &quot;ETH Zürich CVG&quot;, &quot;TA Robot Learning&quot;]]">                                                                        <span class="p">  .---.</span>
+                                                                        <span class="p"> ( o o )</span>
+                                                                        <span class="p">  |=_=|</span>
+                                                                        <span class="p"> /|___|\</span>
+                                                                        <span class="p">  d   b</span>
+                                                                            <span class="p">\</span>
+                                                                             <span class="p">|</span>
+                                                                           <span class="p">.-&#x27;</span>
+                                                                         <span class="p">.-&#x27;</span>
+                                                                      <span class="p">.--&#x27;</span>
+                                                                      <span class="s">o</span><span class="a"> .................... </span><span class="d">Oct 2020</span>
+                                                                      <span class="p">|   .-.</span>                <span class="n">RWTH Aachen University</span>
+                                                                      <span class="p"> \ /   \</span>               <span class="a">BSc Industrial Engineering</span>
+                                                                      <span class="p">  X     |</span>
+                                                                      <span class="p"> / \   /</span>
+                                                                      <span class="p">|   &#x27;-&#x27;</span>
+                                                                   <span class="p">.--&#x27;</span>
+                                                                <span class="p">.--&#x27;</span>
+                                                             <span class="p">.--&#x27;</span>
+                                       <span class="d">May 2022</span> <span class="a"> ........... </span><span class="s">o</span>
+                                 <span class="n">FEV Consulting</span>             <span class="p">|</span>
+                                                            <span class="p">|</span>
+                                       <span class="d">Aug 2022</span> <span class="a"> .......... </span><span class="s">o</span>
+               <span class="n">National University of Singapore</span>              <span class="p">&#x27;-.</span>
+                               <span class="a">Visiting Student</span>                <span class="p">&#x27;-.</span>
+                                                                 <span class="p">&#x27;-.</span>
+                                                                   <span class="p">&#x27;-.</span>
+                                                                     <span class="p">\</span>
+                                                                      <span class="p">&#x27;-.</span>
+                                                                        <span class="s">o</span><span class="a"> .................. </span><span class="d">Jan 2023</span>
+                                                                         <span class="p">\</span>                   <span class="n">Fungtional</span>
+                                                                          <span class="p">|</span>                  <span class="a">AgriTech startup, Co-founder and Project Lead</span>
+                                                                          <span class="s">o</span><span class="a"> ................ </span><span class="d">Mar 2024</span>
+                                                                           <span class="p">|</span>                 <span class="n">RWTH Aachen University</span>
+                                                                           <span class="p">|</span>                 <span class="a">BSc Mechanical Engineering</span>
+                                                                           <span class="p">|</span>
+                                                                           <span class="p">/</span>
+                                                                          <span class="s">o</span><span class="a"> ................ </span><span class="d">Apr 2024</span>
+                                                                         <span class="p">/</span>                   <span class="n">Tesla</span>
+                                                                      <span class="p">.-&#x27;</span>                    <span class="a">Manufacturing &amp; Computer Vision</span>
+                                                                      <span class="p">|</span>
+                                                                      <span class="p">|    .--.</span>
+                                                                      <span class="p"> \  /    \</span>
+                                                                      <span class="p">  \/      |</span>
+                                                                      <span class="p">  /\      |</span>
+                                                                      <span class="p"> /  \    /</span>
+                                                                      <span class="p">|    &#x27;--&#x27;</span>
+                                                                    <span class="p">.-&#x27;</span>
+                                                                  <span class="p">.-&#x27;</span>
+                                                                <span class="p">.-&#x27;</span>
+                                                              <span class="p">.-&#x27;</span>
+                                       <span class="d">May 2025</span> <span class="a"> ............ </span><span class="s">o</span>
+                                     <span class="n">ERC System</span>               <span class="p">|</span>
+         <span class="a">Founder&#x27;s Associate (eVTOL air rescue)</span>               <span class="p">\</span>
+                                       <span class="d">Sep 2025</span> <span class="a"> ............. </span><span class="s">o</span>
+                                     <span class="n">ETH Zürich</span>                 <span class="p">&#x27;--.</span>
+                     <span class="a">MSc Mechanical Engineering</span>                    <span class="p">&#x27;--.</span>
+                                                                      <span class="p">&#x27;--.</span>
+                                                                         <span class="p">&#x27;--.</span>
+                                                                            <span class="p">&#x27;-.</span>
+                                                                              <span class="s">o</span><span class="a"> ............ </span><span class="d">Sep 2025</span>
+                                                                      <span class="p">  .-.   |</span>              <span class="n">ETH Robotics Club</span>
+                                                                      <span class="p"> /   \ / </span>              <span class="a">Aeronautics Division</span>
+                                                                      <span class="p">|     X  </span>
+                                                                      <span class="p"> \   / \ </span>
+                                                                      <span class="p">  &#x27;-&#x27;   |</span>
+                                                                              <span class="p">&#x27;-.</span>
+                                                                                <span class="p">|</span>
+                                                                                <span class="s">o</span><span class="a"> .......... </span><span class="d">Feb 2026</span>
+                                                                              <span class="p">.-&#x27;</span>            <span class="n">ETH Zürich CVG</span>
+                                                                            <span class="p">.-&#x27;</span>              <span class="a">TA Robot Learning</span>
+                                                                         <span class="p">.--&#x27;</span>
+                                                                         <span class="p">|</span>
+                                                                   <span class="p">+-----+-----+</span>
+                                                                   <span class="p">|   today   |</span>
+                                                                   <span class="p">+-----------+</span></pre>
+<pre class="tl-m" aria-hidden="true"><span class="p">  .---.</span>
+<span class="p"> ( o o )</span>
+<span class="p">  |=_=|</span>
+<span class="p"> /|___|\</span>
+<span class="p">  d   b</span>
+<span class="p">    |</span>
+<span class="p">    o  </span><span class="d">Oct 2020</span>
+<span class="p">    |  </span><span class="n">RWTH Aachen University</span>
+<span class="p">    |  </span><span class="a">BSc Industrial Engineering</span>
+<span class="p">    |</span>
+<span class="p">    o  </span><span class="d">May 2022</span>
+<span class="p">    |  </span><span class="n">FEV Consulting</span>
+<span class="p">    |</span>
+<span class="p">    o  </span><span class="d">Aug 2022</span>
+<span class="p">    |  </span><span class="n">National University of Singapore</span>
+<span class="p">    |  </span><span class="a">Visiting Student</span>
+<span class="p">    |</span>
+<span class="p">    o  </span><span class="d">Jan 2023</span>
+<span class="p">    |  </span><span class="n">Fungtional</span>
+<span class="p">    |  </span><span class="a">AgriTech startup, Co-founder and</span>
+<span class="p">    |  </span><span class="a">Project Lead</span>
+<span class="p">    |</span>
+<span class="p">    o  </span><span class="d">Mar 2024</span>
+<span class="p">    |  </span><span class="n">RWTH Aachen University</span>
+<span class="p">    |  </span><span class="a">BSc Mechanical Engineering</span>
+<span class="p">    |</span>
+<span class="p">    o  </span><span class="d">Apr 2024</span>
+<span class="p">    |  </span><span class="n">Tesla</span>
+<span class="p">    |  </span><span class="a">Manufacturing &amp; Computer Vision</span>
+<span class="p">    |</span>
+<span class="p">    o  </span><span class="d">May 2025</span>
+<span class="p">    |  </span><span class="n">ERC System</span>
+<span class="p">    |  </span><span class="a">Founder&#x27;s Associate (eVTOL air</span>
+<span class="p">    |  </span><span class="a">rescue)</span>
+<span class="p">    |</span>
+<span class="p">    o  </span><span class="d">Sep 2025</span>
+<span class="p">    |  </span><span class="n">ETH Zürich</span>
+<span class="p">    |  </span><span class="a">MSc Mechanical Engineering</span>
+<span class="p">    |</span>
+<span class="p">    o  </span><span class="d">Sep 2025</span>
+<span class="p">    |  </span><span class="n">ETH Robotics Club</span>
+<span class="p">    |  </span><span class="a">Aeronautics Division</span>
+<span class="p">    |</span>
+<span class="p">    o  </span><span class="d">Feb 2026</span>
+<span class="p">    |  </span><span class="n">ETH Zürich CVG</span>
+<span class="p">    |  </span><span class="a">TA Robot Learning</span>
+<span class="p">    |</span>
+<span class="p">+---+---+</span>
+<span class="p">| today |</span>
+<span class="p">+-------+</span></pre>
+</div>
+<p class="lk cvpdf"><a href="cv/david-hohenstatt_cv.pdf">[full cv.pdf]</a></p>
+</main>
+<footer class="wrap"><a class="abtn" href="mailto:ethz.tractor127@passmail.com" aria-label="happy to talk robotics: email me" data-t="happy to talk robotics: email me"><pre>+----------------------------------+
+| happy to talk robotics: email me |
++----------------------------------+</pre></a><div class="meta" style="margin-top:12px">last updated Dec 2026</div></footer>
+<script src="js/hand.js"></script>
+<script src="js/site.js"></script>
+<script src="js/cvpath.js"></script>
+</body>
+</html>
