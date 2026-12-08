@@ -1,4 +1,4 @@
-// ASCII buttons and the animated drawings. No colour changes: everything moves in ASCII.
+// ASCII buttons and the animated drawings. No color changes: everything moves in ASCII.
 
 // ---- ASCII buttons: on hover or focus the border "runs" and the label gets arrows ----
 document.querySelectorAll('.abtn').forEach(a => {
@@ -39,7 +39,7 @@ ANIM.drone = (t) => {
   return g.map(r => r.join('')).join('\n');
 };
 ANIM.tesla = (t) => {
-  // a conveyor carries plastic parts under a polarisation camera; parts with a defect get flagged
+  // a conveyor carries plastic parts under a polarization camera; parts with a defect get flagged
   const W = 38, base = t % 9, shift = Math.floor(t / 9);
   const belt = Array(W).fill(' ');
   let flagged = false;
@@ -52,7 +52,7 @@ ANIM.tesla = (t) => {
   const rollers = Array.from({ length: W }, (_, i) => ((i - base + 45) % 9 === 0 ? 'o' : '_')).join('');
   return [
     '            +-----+',
-    '            | [o] |  polarised',
+    '            | [o] |  polarized',
     '            +--+--+  camera',
     '               |',
     '              / \\' + (flagged ? '   <- defect!' : ''),
