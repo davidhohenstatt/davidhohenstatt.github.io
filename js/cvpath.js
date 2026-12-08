@@ -6,6 +6,7 @@
   const BENDS = JSON.parse(pre.dataset.cv);            // [[date, org, role], ...]
   const LT = 47, G = 4, PW = 38, PL = LT + G, RT = PL + PW + G, TOTAL = RT + 47;
   const MID = PL + Math.floor(PW / 2) - 5;
+  const MIN_GAP = 5;                                    // rows between milestones; labels are 3 lines tall
   const ROBOT = ['  .---.', ' ( o o )', '  |=_=|', ' /|___|\\', '  d   b'];
   const CURL_S = ['|   .-.', ' \\ /   \\', '  X     |', ' / \\   /', "|   '-'"];
   const CURL_L = ['|    .--.', ' \\  /    \\', '  \\/      |', '  /\\      |', ' /  \\    /', "|    '--'"];
@@ -24,7 +25,7 @@
     const A = [rnd(7, 10), rnd(2, 3.5), rnd(0.4, 0.9)], P = [rnd(24, 34), rnd(14, 20), rnd(9, 14)];
     const PH = [rnd(0, 6.283), rnd(0, 6.283), rnd(0, 6.283)];
     const meander = s => MID + A.reduce((acc, a, k) => acc + a * Math.sin(2 * Math.PI * s / P[k] + PH[k]), 0);
-    const gaps = BENDS.map((_, k) => k === 0 ? rint(2, 4) : rint(3, 8));
+    const gaps = BENDS.map((_, k) => k === 0 ? rint(2, 4) : rint(MIN_GAP, 8));
     const ms = []; gaps.reduce((acc, g) => { ms.push(acc + g); return acc + g; }, 0);
     const S_END = ms[ms.length - 1] + 12;   // slack; trimmed after the last milestone
     const loops = new Map();
@@ -48,10 +49,10 @@
       x = Math.min(PL + PW - 2, Math.max(PL + 2, x));
       rows.push(['m', s, x]);
     }
-    // milestones: nearest near-vertical meander row, at least 3 rows below the previous one
+    // milestones: nearest near-vertical meander row, at least MIN_GAP rows below the previous one
     const idx = new Map(); rows.forEach((r, i) => { if (r[0] === 'm') idx.set(r[1], i); });
     const vertical = i => rows[i + 1] && rows[i + 1][0] === 'm' && Math.abs(rows[i + 1][2] - rows[i][2]) <= 1;
-    const ok = (i, prev, strict) => i >= 1 && i >= prev + 3 && i < rows.length - 4 && rows[i][0] === 'm' && (!strict || vertical(i));
+    const ok = (i, prev, strict) => i >= 1 && i >= prev + MIN_GAP && i < rows.length - 4 && rows[i][0] === 'm' && (!strict || vertical(i));
     const at = []; let prev = -9;
     ms.forEach(want => {
       want = idx.get(want); let i = -1;
@@ -59,7 +60,7 @@
         for (let dk = 0; dk <= 8 && i < 0; dk++) for (const c of [want + dk, want - dk]) if (i < 0 && ok(c, prev, strict)) i = c;
         if (i >= 0) break;
       }
-      if (i < 0) i = prev + 3;
+      if (i < 0) i = prev + MIN_GAP;
       at.push(i); prev = i;
     });
     let end = Math.min(rows.length, prev + 4);

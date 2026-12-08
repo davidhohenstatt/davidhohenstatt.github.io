@@ -107,7 +107,7 @@ function stepToward(cur, tgt, tick) {
     // 2. one random gesture (never hello or point, and not the same as last time)
     let k; do { k = KEYS[Math.floor(Math.random() * KEYS.length)]; } while (k === lastRandom);
     lastRandom = k; await play(k); await sleep(HOLD);
-    // 3. point, then turn about 165 degrees so the index points down-right at the content, and rest there
+    // 3. point, then turn (165 degrees on desktop, 180 on mobile) so the index points at the content, and rest there
     await play('point'); setMove('none'); rot.classList.add('down');
     running = false;
   }

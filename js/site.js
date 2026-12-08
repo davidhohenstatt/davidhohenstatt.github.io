@@ -2,15 +2,18 @@
 
 // ---- ASCII buttons: on hover or focus the border "runs" and the label gets arrows ----
 document.querySelectorAll('.abtn').forEach(a => {
-  const pre = a.querySelector('pre'), t = a.dataset.t, n = t.length + 2, rest = pre.textContent;
+  const pre = a.querySelector('pre'), t = a.dataset.t, rest = pre.textContent;
+  const [top, , bottom] = rest.split('\n'), n = top.length - 2;   // inner width; labels may be padded
+  const l = Math.floor((n - t.length - 2) / 2);
+  const mid = '|' + ' '.repeat(l) + '>' + t + '<' + ' '.repeat(n - t.length - 2 - l) + '|';
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer = null, ph = 0;
   const frame = () => {
     const run = Array.from({ length: n }, (_, i) => ((i + ph) % 4 === 0 ? '=' : '-')).join('');
     const back = Array.from({ length: n }, (_, i) => ((i - ph + 400) % 4 === 0 ? '=' : '-')).join('');
-    pre.textContent = '+' + run + '+\n|>' + t + '<|\n+' + back + '+'; ph++;
+    pre.textContent = '+' + run + '+\n' + mid + '\n+' + back + '+'; ph++;
   };
-  const on = () => { if (timer) return; if (still) { pre.textContent = rest.replace('| ' + t + ' |', '|>' + t + '<|'); return; } frame(); timer = setInterval(frame, 90); };
+  const on = () => { if (timer) return; if (still) { pre.textContent = [top, mid, bottom].join('\n'); return; } frame(); timer = setInterval(frame, 90); };
   const off = () => { clearInterval(timer); timer = null; pre.textContent = rest; };
   a.addEventListener('mouseenter', on); a.addEventListener('mouseleave', off);
   a.addEventListener('focus', on); a.addEventListener('blur', off);
